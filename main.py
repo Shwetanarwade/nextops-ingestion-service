@@ -11,7 +11,6 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException, Query, status
 from fastapi.middleware.cors import CORSMiddleware
 
-from config import settings
 from database import connect_db, disconnect_db, insert_telemetry, insert_telemetry_batch, fetch_telemetry
 from models import (
     TelemetryPayload, 
@@ -37,7 +36,7 @@ logger = logging.getLogger("nextops-ingestion")
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Manage DB pool lifecycle."""
-    logger.info("Connecting to PostgreSQL @ %s", settings.DATABASE_URL)
+    logger.info("Connecting to PostgreSQL")  # never log the URL, it has the password
     await connect_db()
     logger.info("Database connection pool established")
     yield
